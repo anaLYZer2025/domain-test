@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>域名试验页</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.6 system-ui,sans-serif;max-width:480px;margin:24px auto;padding:0 16px}
+h1{font-size:20px;margin:0 0 12px}
+dl{margin:0}dt{font-size:13px;opacity:.7;margin-top:10px}dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>打开了</h1>
+<dl>
+<dt>现在的网址</dt><dd id="h"></dd>
+<dt># 后面的内容</dt><dd id="f"></dd>
+</dl>
+<script>
+function show(){
+  document.getElementById('h').textContent=location.origin+location.pathname;
+  document.getElementById('f').textContent=location.hash||'没有';
+}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
